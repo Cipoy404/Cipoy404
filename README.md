@@ -53,8 +53,12 @@ Saya mahasiswa **Sistem dan Teknologi Informasi** yang senang membangun aplikasi
 
 <div align="center">
 
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=Cipoy404&show_icons=true&theme=tokyonight&hide_border=true&locale=id" alt="Statistik GitHub Heldi Irwansah">
-<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Cipoy404&layout=compact&theme=tokyonight&hide_border=true&langs_count=8" alt="Bahasa yang paling banyak digunakan">
+<img width="100%" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Cipoy404&theme=tokyonight" alt="Ringkasan aktivitas GitHub Heldi Irwansah">
+
+<img height="170" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=Cipoy404&theme=tokyonight" alt="Repository berdasarkan bahasa pemrograman">
+<img height="170" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Cipoy404&theme=tokyonight" alt="Statistik GitHub Heldi Irwansah">
+
+<img width="100%" src="https://streak-stats.demolab.com?user=Cipoy404&theme=tokyonight&hide_border=true&locale=id" alt="GitHub contribution streak Heldi Irwansah">
 
 </div>
 
