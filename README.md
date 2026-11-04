@@ -23,24 +23,20 @@ Saya mahasiswa **Sistem dan Teknologi Informasi** yang senang membangun aplikasi
 - 🧠 Mempelajari algoritma dan struktur data menggunakan **Python**
 - 🤝 Terbuka untuk belajar, berkolaborasi, dan mengembangkan proyek digital
 
-## Bahasa Pemrograman
+## Tech Stack
 
-<!-- AUTO-LANGUAGES:START -->
+<!-- AUTO-TECH:START -->
 <div align="center">
 
-<img src="https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" alt="C++">
-<img src="https://img.shields.io/badge/CMake-064F8C?style=for-the-badge&logo=cmake&logoColor=white" alt="CMake">
+<img src="https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter">
 <img src="https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white" alt="Dart">
-<img src="https://img.shields.io/badge/HTML-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML">
-<img src="https://img.shields.io/badge/Swift-F05138?style=for-the-badge&logo=swift&logoColor=white" alt="Swift">
-<img src="https://img.shields.io/badge/C-A8B9CC?style=for-the-badge&logo=c&logoColor=black" alt="C">
 <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
-<img src="https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin">
+<img src="https://img.shields.io/badge/HTML-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML">
+<img src="https://img.shields.io/badge/CSS-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS">
 <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
-<img src="https://img.shields.io/badge/Objective-C-334155?style=for-the-badge&logo=github&logoColor=white" alt="Objective-C">
 
 </div>
-<!-- AUTO-LANGUAGES:END -->
+<!-- AUTO-TECH:END -->
 
 ## Proyek GitHub
 
@@ -48,9 +44,9 @@ Saya mahasiswa **Sistem dan Teknologi Informasi** yang senang membangun aplikasi
 | Proyek | Deskripsi | Bahasa Utama |
 |---|---|---|
 | [PEMROGRAMAN-MOBILE-LANJUT](https://github.com/Cipoy404/PEMROGRAMAN-MOBILE-LANJUT) | Kumpulan praktikum dan proyek Pemrograman Mobile Lanjut menggunakan Flutter dan Dart | Flutter, Dart |
-| [website-dusun-labuhan-bua](https://github.com/Cipoy404/website-dusun-labuhan-bua) | Website informasi masyarakat dan promosi potensi lokal Dusun Labuhan Bua | HTML |
-| [portofolio-saya](https://github.com/Cipoy404/portofolio-saya) | Personal portfolio of Heldi Irwansah — Mobile & Full-Stack Developer | — |
-| [sdn-labuhan-bua](https://github.com/Cipoy404/sdn-labuhan-bua) | Website informasi resmi SDN Labuhan Bua yang responsif dan informatif | HTML |
+| [website-dusun-labuhan-bua](https://github.com/Cipoy404/website-dusun-labuhan-bua) | Website informasi masyarakat dan promosi potensi lokal Dusun Labuhan Bua | JavaScript, HTML, CSS |
+| [portofolio-saya](https://github.com/Cipoy404/portofolio-saya) | Personal portfolio of Heldi Irwansah — Mobile & Full-Stack Developer | JavaScript, HTML, CSS |
+| [sdn-labuhan-bua](https://github.com/Cipoy404/sdn-labuhan-bua) | Website informasi resmi SDN Labuhan Bua yang responsif dan informatif | JavaScript, HTML, CSS |
 | [tugas_struktur_data01](https://github.com/Cipoy404/tugas_struktur_data01) | Proyek GitHub oleh Heldi Irwansah. | Python |
 | [tugas_struktur_data](https://github.com/Cipoy404/tugas_struktur_data) | Proyek GitHub oleh Heldi Irwansah. | — |
 | [Toko-Dua-Putra](https://github.com/Cipoy404/Toko-Dua-Putra) | Proyek GitHub oleh Heldi Irwansah. | — |

@@ -3,33 +3,45 @@ from __future__ import annotations
 import json
 import os
 import re
+import urllib.error
 import urllib.parse
 import urllib.request
-from collections import Counter
 from pathlib import Path
 
 
 USERNAME = os.environ.get("PROFILE_USERNAME", "Cipoy404")
 README_PATH = Path(__file__).resolve().parents[1] / "README.md"
-LANGUAGES_START = "<!-- AUTO-LANGUAGES:START -->"
-LANGUAGES_END = "<!-- AUTO-LANGUAGES:END -->"
+TECH_START = "<!-- AUTO-TECH:START -->"
+TECH_END = "<!-- AUTO-TECH:END -->"
 PROJECTS_START = "<!-- AUTO-PROJECTS:START -->"
 PROJECTS_END = "<!-- AUTO-PROJECTS:END -->"
 
-LANGUAGE_STYLE = {
+TECH_ORDER = [
+    "Flutter", "Dart", "Node.js", "TypeScript", "JavaScript", "HTML", "CSS",
+    "Python", "Java", "Kotlin", "PHP", "Go", "Rust", "C#", "C++", "C", "SQL",
+]
+TECH_STYLE = {
+    "Flutter": ("02569B", "flutter", "white"),
     "Dart": ("0175C2", "dart", "white"),
-    "JavaScript": ("F7DF1E", "javascript", "black"),
+    "Node.js": ("339933", "nodedotjs", "white"),
     "TypeScript": ("3178C6", "typescript", "white"),
+    "JavaScript": ("F7DF1E", "javascript", "black"),
     "HTML": ("E34F26", "html5", "white"),
     "CSS": ("1572B6", "css3", "white"),
     "Python": ("3776AB", "python", "white"),
-    "Kotlin": ("7F52FF", "kotlin", "white"),
     "Java": ("ED8B00", "openjdk", "white"),
-    "Swift": ("F05138", "swift", "white"),
+    "Kotlin": ("7F52FF", "kotlin", "white"),
+    "PHP": ("777BB4", "php", "white"),
+    "Go": ("00ADD8", "go", "white"),
+    "Rust": ("000000", "rust", "white"),
+    "C#": ("512BD4", "dotnet", "white"),
     "C++": ("00599C", "cplusplus", "white"),
     "C": ("A8B9CC", "c", "black"),
-    "CMake": ("064F8C", "cmake", "white"),
-    "Shell": ("4EAA25", "gnubash", "white"),
+    "SQL": ("4479A1", "mysql", "white"),
+}
+IGNORED_PARTS = {
+    ".dart_tool", ".git", ".gradle", ".idea", "build", "coverage",
+    "node_modules", "pods", "vendor",
 }
 
 
@@ -60,41 +72,75 @@ def public_repositories() -> list[dict]:
     ]
 
 
-def language_totals(repositories: list[dict]) -> Counter[str]:
-    totals: Counter[str] = Counter()
-    for repository in repositories:
-        languages = github_api(
-            f"/repos/{USERNAME}/{urllib.parse.quote(repository['name'])}/languages"
-        )
-        totals.update(languages)
-    return totals
+def repository_paths(repository: dict) -> list[str]:
+    repo = urllib.parse.quote(repository["name"], safe="")
+    branch = urllib.parse.quote(repository["default_branch"], safe="")
+    try:
+        tree = github_api(f"/repos/{USERNAME}/{repo}/git/trees/{branch}?recursive=1")
+    except urllib.error.HTTPError as error:
+        if error.code in {404, 409}:
+            return []
+        raise
+    return [item["path"] for item in tree.get("tree", []) if item["type"] == "blob"]
 
 
-def language_badge(language: str) -> str:
-    color, logo, logo_color = LANGUAGE_STYLE.get(
-        language, ("334155", "github", "white")
-    )
-    label = urllib.parse.quote(language, safe="")
-    return (
-        f'<img src="https://img.shields.io/badge/{label}-{color}'
-        f'?style=for-the-badge&logo={logo}&logoColor={logo_color}" '
-        f'alt="{language}">'
-    )
+def detect_technologies(paths: list[str]) -> list[str]:
+    normalized = [path.replace("\\", "/") for path in paths]
+    is_flutter = any(path.casefold().endswith("pubspec.yaml") for path in normalized)
+    detected: set[str] = set()
+    if is_flutter:
+        detected.update({"Flutter", "Dart"})
+
+    for path in normalized:
+        parts = path.casefold().split("/")
+        if any(part in IGNORED_PARTS for part in parts):
+            continue
+        if is_flutter and any(
+            part in {"android", "ios", "linux", "macos", "windows", "web"}
+            for part in parts[:-1]
+        ):
+            continue
+
+        filename = parts[-1]
+        suffix = Path(filename).suffix
+        if filename == "package.json":
+            detected.add("Node.js")
+        if suffix == ".dart":
+            detected.add("Dart")
+        elif suffix in {".js", ".mjs", ".cjs"}:
+            detected.add("JavaScript")
+        elif suffix in {".ts", ".tsx"}:
+            detected.add("TypeScript")
+        elif suffix in {".html", ".htm"}:
+            detected.add("HTML")
+        elif suffix == ".css":
+            detected.add("CSS")
+        elif suffix == ".py":
+            detected.add("Python")
+        elif suffix == ".java":
+            detected.add("Java")
+        elif suffix in {".kt", ".kts"}:
+            detected.add("Kotlin")
+        elif suffix == ".php":
+            detected.add("PHP")
+        elif suffix == ".go":
+            detected.add("Go")
+        elif suffix == ".rs":
+            detected.add("Rust")
+        elif suffix == ".cs":
+            detected.add("C#")
+        elif suffix in {".cpp", ".cc", ".cxx"}:
+            detected.add("C++")
+        elif suffix == ".c":
+            detected.add("C")
+        elif suffix == ".sql":
+            detected.add("SQL")
+
+    return [technology for technology in TECH_ORDER if technology in detected]
 
 
-def render_languages(totals: Counter[str]) -> str:
-    badges = [language_badge(name) for name, _ in totals.most_common()]
-    return "\n".join(
-        [
-            LANGUAGES_START,
-            '<div align="center">',
-            "",
-            *badges,
-            "",
-            "</div>",
-            LANGUAGES_END,
-        ]
-    )
+def repository_data(repositories: list[dict]) -> list[tuple[dict, list[str]]]:
+    return [(repository, detect_technologies(repository_paths(repository))) for repository in repositories]
 
 
 def clean_table_text(value: str | None, fallback: str) -> str:
@@ -102,21 +148,32 @@ def clean_table_text(value: str | None, fallback: str) -> str:
     return " ".join(text.split())
 
 
-def project_technology(repository: dict) -> str:
-    topics = {topic.casefold() for topic in repository.get("topics", [])}
-    if "flutter" in topics or "dart" in topics:
-        return "Flutter, Dart"
-    return repository.get("language") or "—"
+def technology_badge(technology: str) -> str:
+    color, logo, logo_color = TECH_STYLE[technology]
+    label = urllib.parse.quote(technology, safe="")
+    return (
+        f'<img src="https://img.shields.io/badge/{label}-{color}'
+        f'?style=for-the-badge&logo={logo}&logoColor={logo_color}" '
+        f'alt="{technology}">'
+    )
 
 
-def render_projects(repositories: list[dict]) -> str:
+def render_technologies(data: list[tuple[dict, list[str]]]) -> str:
+    detected = {technology for _, technologies in data for technology in technologies}
+    badges = [technology_badge(technology) for technology in TECH_ORDER if technology in detected]
+    return "\n".join(
+        [TECH_START, '<div align="center">', "", *badges, "", "</div>", TECH_END]
+    )
+
+
+def render_projects(data: list[tuple[dict, list[str]]]) -> str:
     rows = []
-    for repository in repositories:
+    for repository, technologies in data:
         name = repository["name"]
         description = clean_table_text(
             repository.get("description"), "Proyek GitHub oleh Heldi Irwansah."
         )
-        language = project_technology(repository)
+        language = ", ".join(technologies) or "—"
         rows.append(
             f"| [{name}]({repository['html_url']}) | {description} | {language} |"
         )
@@ -141,19 +198,14 @@ def replace_section(content: str, start: str, end: str, replacement: str) -> str
 
 def main() -> None:
     repositories = public_repositories()
-    totals = language_totals(repositories)
+    data = repository_data(repositories)
     content = README_PATH.read_text(encoding="utf-8")
-    content = replace_section(
-        content,
-        LANGUAGES_START,
-        LANGUAGES_END,
-        render_languages(totals),
-    )
+    content = replace_section(content, TECH_START, TECH_END, render_technologies(data))
     content = replace_section(
         content,
         PROJECTS_START,
         PROJECTS_END,
-        render_projects(repositories),
+        render_projects(data),
     )
     with README_PATH.open("w", encoding="utf-8", newline="\n") as readme:
         readme.write(content.rstrip() + "\n")
