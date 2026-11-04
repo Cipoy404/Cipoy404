@@ -23,7 +23,7 @@ Saya mahasiswa **Sistem dan Teknologi Informasi** yang senang membangun aplikasi
 - 🧠 Mempelajari algoritma dan struktur data menggunakan **Python**
 - 🤝 Terbuka untuk belajar, berkolaborasi, dan mengembangkan proyek digital
 
-## Tech Stack
+## Semua Bahasa & Teknologi Proyek
 
 <!-- AUTO-TECH:START -->
 <div align="center">
@@ -37,6 +37,8 @@ Saya mahasiswa **Sistem dan Teknologi Informasi** yang senang membangun aplikasi
 
 </div>
 <!-- AUTO-TECH:END -->
+
+> Bagian ini diperbarui otomatis berdasarkan source code utama di seluruh repository publik saya.
 
 ## Proyek GitHub
 
@@ -58,7 +60,6 @@ Saya mahasiswa **Sistem dan Teknologi Informasi** yang senang membangun aplikasi
 
 <img width="100%" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Cipoy404&theme=tokyonight" alt="Ringkasan aktivitas GitHub Heldi Irwansah">
 
-<img height="170" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=Cipoy404&theme=tokyonight" alt="Repository berdasarkan bahasa pemrograman">
 <img height="170" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Cipoy404&theme=tokyonight" alt="Statistik GitHub Heldi Irwansah">
 
 <img width="100%" src="https://streak-stats.demolab.com?user=Cipoy404&theme=tokyonight&hide_border=true&locale=id" alt="GitHub contribution streak Heldi Irwansah">
