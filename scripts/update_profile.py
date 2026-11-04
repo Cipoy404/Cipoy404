@@ -13,6 +13,8 @@ USERNAME = os.environ.get("PROFILE_USERNAME", "Cipoy404")
 README_PATH = Path(__file__).resolve().parents[1] / "README.md"
 TECH_START = "<!-- AUTO-TECH:START -->"
 TECH_END = "<!-- AUTO-TECH:END -->"
+STATS_START = "<!-- AUTO-STATS:START -->"
+STATS_END = "<!-- AUTO-STATS:END -->"
 PROJECTS_START = "<!-- AUTO-PROJECTS:START -->"
 PROJECTS_END = "<!-- AUTO-PROJECTS:END -->"
 
@@ -166,9 +168,41 @@ def render_technologies(data: list[tuple[dict, list[str]]]) -> str:
     )
 
 
+def metric_badge(label: str, value: int, color: str, logo: str) -> str:
+    badge_label = urllib.parse.quote(label.replace(" ", "_"), safe="")
+    return (
+        f'<img src="https://img.shields.io/badge/{badge_label}-{value}-{color}'
+        f'?style=for-the-badge&logo={logo}&logoColor=white" '
+        f'alt="{label}: {value}">'
+    )
+
+
+def render_stats(data: list[tuple[dict, list[str]]]) -> str:
+    all_technologies = {technology for _, technologies in data for technology in technologies}
+    projects_with_source = sum(bool(technologies) for _, technologies in data)
+    mobile_projects = sum("Flutter" in technologies for _, technologies in data)
+    web_projects = sum(
+        bool({"HTML", "CSS", "JavaScript", "TypeScript"} & set(technologies))
+        and "Flutter" not in technologies
+        for _, technologies in data
+    )
+    badges = [
+        metric_badge("Repository Publik", len(data), "0A66C2", "github"),
+        metric_badge("Proyek Bersource", projects_with_source, "16A34A", "git"),
+        metric_badge("Teknologi", len(all_technologies), "7C3AED", "stackblitz"),
+        metric_badge("Proyek Mobile", mobile_projects, "02569B", "flutter"),
+        metric_badge("Proyek Web", web_projects, "E34F26", "googlechrome"),
+    ]
+    return "\n".join(
+        [STATS_START, '<div align="center">', "", *badges, "", "</div>", STATS_END]
+    )
+
+
 def render_projects(data: list[tuple[dict, list[str]]]) -> str:
     rows = []
     for repository, technologies in data:
+        if not technologies:
+            continue
         name = repository["name"]
         description = clean_table_text(
             repository.get("description"), "Proyek GitHub oleh Heldi Irwansah."
@@ -180,7 +214,7 @@ def render_projects(data: list[tuple[dict, list[str]]]) -> str:
     return "\n".join(
         [
             PROJECTS_START,
-            "| Proyek | Deskripsi | Bahasa Utama |",
+            "| Proyek | Deskripsi | Teknologi |",
             "|---|---|---|",
             *rows,
             PROJECTS_END,
@@ -201,6 +235,7 @@ def main() -> None:
     data = repository_data(repositories)
     content = README_PATH.read_text(encoding="utf-8")
     content = replace_section(content, TECH_START, TECH_END, render_technologies(data))
+    content = replace_section(content, STATS_START, STATS_END, render_stats(data))
     content = replace_section(
         content,
         PROJECTS_START,
