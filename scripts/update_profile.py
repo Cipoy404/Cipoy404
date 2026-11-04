@@ -11,6 +11,7 @@ from pathlib import Path
 
 USERNAME = os.environ.get("PROFILE_USERNAME", "Cipoy404")
 README_PATH = Path(__file__).resolve().parents[1] / "README.md"
+STATS_ASSET_PATH = README_PATH.parent / "assets" / "profile-overview.svg"
 TECH_START = "<!-- AUTO-TECH:START -->"
 TECH_END = "<!-- AUTO-TECH:END -->"
 STATS_START = "<!-- AUTO-STATS:START -->"
@@ -168,15 +169,6 @@ def render_technologies(data: list[tuple[dict, list[str]]]) -> str:
     )
 
 
-def metric_badge(label: str, value: int, color: str, logo: str) -> str:
-    badge_label = urllib.parse.quote(label.replace(" ", "_"), safe="")
-    return (
-        f'<img src="https://img.shields.io/badge/{badge_label}-{value}-{color}'
-        f'?style=for-the-badge&logo={logo}&logoColor=white" '
-        f'alt="{label}: {value}">'
-    )
-
-
 def render_stats(data: list[tuple[dict, list[str]]]) -> str:
     all_technologies = {technology for _, technologies in data for technology in technologies}
     projects_with_source = sum(bool(technologies) for _, technologies in data)
@@ -186,15 +178,62 @@ def render_stats(data: list[tuple[dict, list[str]]]) -> str:
         and "Flutter" not in technologies
         for _, technologies in data
     )
-    badges = [
-        metric_badge("Repository Publik", len(data), "0A66C2", "github"),
-        metric_badge("Proyek Bersource", projects_with_source, "16A34A", "git"),
-        metric_badge("Teknologi", len(all_technologies), "7C3AED", "stackblitz"),
-        metric_badge("Proyek Mobile", mobile_projects, "02569B", "flutter"),
-        metric_badge("Proyek Web", web_projects, "E34F26", "googlechrome"),
+    metrics = [
+        ("REPOSITORY PUBLIK", len(data), "#3B82F6"),
+        ("PROYEK BERSOURCE", projects_with_source, "#22C55E"),
+        ("TEKNOLOGI", len(all_technologies), "#A855F7"),
+        ("PROYEK MOBILE", mobile_projects, "#06B6D4"),
+        ("PROYEK WEB", web_projects, "#F97316"),
     ]
+    cards = []
+    for index, (label, value, color) in enumerate(metrics):
+        x = 35 + index * 168
+        cards.append(
+            f'''<g transform="translate({x},112)">
+  <rect width="150" height="105" rx="14" fill="#111C36" stroke="#243456"/>
+  <rect width="5" height="105" rx="3" fill="{color}"/>
+  <text x="22" y="46" fill="#F8FAFC" font-size="31" font-weight="700">{value}</text>
+  <text x="22" y="76" fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="0.7">{label}</text>
+</g>'''
+        )
+
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260" role="img" aria-labelledby="title desc">
+<title id="title">Ringkasan statistik proyek GitHub Heldi Irwansah</title>
+<desc id="desc">Statistik otomatis repository publik, proyek bersource, teknologi, proyek mobile, dan proyek web.</desc>
+<defs>
+  <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#071225"/>
+    <stop offset="1" stop-color="#101B35"/>
+  </linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#3B82F6"/>
+    <stop offset="0.5" stop-color="#8B5CF6"/>
+    <stop offset="1" stop-color="#06B6D4"/>
+  </linearGradient>
+</defs>
+<rect x="1" y="1" width="898" height="258" rx="20" fill="url(#background)" stroke="#243456" stroke-width="2"/>
+<rect x="35" y="30" width="60" height="5" rx="2.5" fill="url(#accent)"/>
+<text x="35" y="70" fill="#F8FAFC" font-family="Segoe UI,Arial,sans-serif" font-size="25" font-weight="700">GitHub Portfolio Overview</text>
+<text x="35" y="94" fill="#94A3B8" font-family="Segoe UI,Arial,sans-serif" font-size="13">Data diperbarui otomatis dari source code repository publik Cipoy404</text>
+<g font-family="Segoe UI,Arial,sans-serif">
+{''.join(cards)}
+</g>
+<text x="865" y="241" text-anchor="end" fill="#64748B" font-family="Segoe UI,Arial,sans-serif" font-size="11">HELDI IRWANSAH · DEVELOPER PROFILE</text>
+</svg>
+'''
+    STATS_ASSET_PATH.parent.mkdir(parents=True, exist_ok=True)
+    with STATS_ASSET_PATH.open("w", encoding="utf-8", newline="\n") as asset:
+        asset.write(svg)
     return "\n".join(
-        [STATS_START, '<div align="center">', "", *badges, "", "</div>", STATS_END]
+        [
+            STATS_START,
+            '<div align="center">',
+            "",
+            '<img width="100%" src="./assets/profile-overview.svg" alt="Ringkasan statistik proyek GitHub Heldi Irwansah">',
+            "",
+            "</div>",
+            STATS_END,
+        ]
     )
 
 

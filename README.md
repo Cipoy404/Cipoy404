@@ -71,11 +71,7 @@ Menerapkan struktur data, algoritma, dan logika pemrograman menggunakan Python.
 <!-- AUTO-STATS:START -->
 <div align="center">
 
-<img src="https://img.shields.io/badge/Repository_Publik-7-0A66C2?style=for-the-badge&logo=github&logoColor=white" alt="Repository Publik: 7">
-<img src="https://img.shields.io/badge/Proyek_Bersource-5-16A34A?style=for-the-badge&logo=git&logoColor=white" alt="Proyek Bersource: 5">
-<img src="https://img.shields.io/badge/Teknologi-6-7C3AED?style=for-the-badge&logo=stackblitz&logoColor=white" alt="Teknologi: 6">
-<img src="https://img.shields.io/badge/Proyek_Mobile-1-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Proyek Mobile: 1">
-<img src="https://img.shields.io/badge/Proyek_Web-3-E34F26?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Proyek Web: 3">
+<img width="100%" src="./assets/profile-overview.svg" alt="Ringkasan statistik proyek GitHub Heldi Irwansah">
 
 </div>
 <!-- AUTO-STATS:END -->
@@ -85,7 +81,9 @@ Menerapkan struktur data, algoritma, dan logika pemrograman menggunakan Python.
 <img width="100%" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Cipoy404&theme=tokyonight" alt="Ringkasan aktivitas GitHub Heldi Irwansah">
 
 <img width="48%" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Cipoy404&theme=tokyonight" alt="Statistik GitHub Heldi Irwansah">
-<img width="48%" src="https://streak-stats.demolab.com?user=Cipoy404&theme=tokyonight&hide_border=true&locale=id" alt="GitHub contribution streak Heldi Irwansah">
+<img width="48%" src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=Cipoy404&theme=tokyonight&utcOffset=8" alt="Waktu produktif GitHub Heldi Irwansah">
+
+<img width="100%" src="https://streak-stats.demolab.com?user=Cipoy404&theme=tokyonight&hide_border=true&locale=id" alt="GitHub contribution streak Heldi Irwansah">
 
 </div>
 
