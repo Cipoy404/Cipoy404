@@ -56,6 +56,7 @@ Menerapkan struktur data, algoritma, dan logika pemrograman menggunakan Python.
 
 <img src="https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter">
 <img src="https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white" alt="Dart">
+<img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js">
 <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
 <img src="https://img.shields.io/badge/HTML-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML">
 <img src="https://img.shields.io/badge/CSS-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS">
@@ -92,6 +93,7 @@ Menerapkan struktur data, algoritma, dan logika pemrograman menggunakan Python.
 <!-- AUTO-PROJECTS:START -->
 | Proyek | Deskripsi | Teknologi |
 |---|---|---|
+| [btn-bumi-kodya-asri-rt04](https://github.com/Cipoy404/btn-bumi-kodya-asri-rt04) | Proyek GitHub oleh Heldi Irwansah. | Node.js, JavaScript, HTML, CSS |
 | [sdn-labuhan-bua](https://github.com/Cipoy404/sdn-labuhan-bua) | Website informasi resmi SDN Labuhan Bua yang responsif dan informatif | JavaScript, HTML, CSS |
 | [website-dusun-labuhan-bua](https://github.com/Cipoy404/website-dusun-labuhan-bua) | Website informasi masyarakat dan promosi potensi lokal Dusun Labuhan Bua | JavaScript, HTML, CSS |
 | [PEMROGRAMAN-MOBILE-LANJUT](https://github.com/Cipoy404/PEMROGRAMAN-MOBILE-LANJUT) | Kumpulan praktikum dan proyek Pemrograman Mobile Lanjut menggunakan Flutter dan Dart | Flutter, Dart |
