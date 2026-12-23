@@ -20,12 +20,12 @@
 <g transform="translate(35,112)">
   <rect width="150" height="105" rx="14" fill="#111C36" stroke="#243456"/>
   <rect width="5" height="105" rx="3" fill="#3B82F6"/>
-  <text x="22" y="46" fill="#F8FAFC" font-size="31" font-weight="700">8</text>
+  <text x="22" y="46" fill="#F8FAFC" font-size="31" font-weight="700">7</text>
   <text x="22" y="76" fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="0.7">REPOSITORY PUBLIK</text>
 </g><g transform="translate(203,112)">
   <rect width="150" height="105" rx="14" fill="#111C36" stroke="#243456"/>
   <rect width="5" height="105" rx="3" fill="#22C55E"/>
-  <text x="22" y="46" fill="#F8FAFC" font-size="31" font-weight="700">6</text>
+  <text x="22" y="46" fill="#F8FAFC" font-size="31" font-weight="700">5</text>
   <text x="22" y="76" fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="0.7">PROYEK BERSOURCE</text>
 </g><g transform="translate(371,112)">
   <rect width="150" height="105" rx="14" fill="#111C36" stroke="#243456"/>
@@ -40,7 +40,7 @@
 </g><g transform="translate(707,112)">
   <rect width="150" height="105" rx="14" fill="#111C36" stroke="#243456"/>
   <rect width="5" height="105" rx="3" fill="#F97316"/>
-  <text x="22" y="46" fill="#F8FAFC" font-size="31" font-weight="700">5</text>
+  <text x="22" y="46" fill="#F8FAFC" font-size="31" font-weight="700">4</text>
   <text x="22" y="76" fill="#94A3B8" font-size="11" font-weight="600" letter-spacing="0.7">PROYEK WEB</text>
 </g>
 </g>

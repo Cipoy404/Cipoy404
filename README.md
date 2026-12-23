@@ -92,9 +92,8 @@ Menerapkan struktur data, algoritma, dan logika pemrograman menggunakan Python.
 <!-- AUTO-PROJECTS:START -->
 | Proyek | Deskripsi | Teknologi |
 |---|---|---|
-| [papan-loker](https://github.com/Cipoy404/papan-loker) | Prototipe platform informasi lowongan kerja | HTML |
-| [btn-bumi-kodya-asri-rt04](https://github.com/Cipoy404/btn-bumi-kodya-asri-rt04) | Proyek GitHub oleh Heldi Irwansah. | Node.js, JavaScript, HTML, CSS |
 | [sdn-labuhan-bua](https://github.com/Cipoy404/sdn-labuhan-bua) | Website informasi resmi SDN Labuhan Bua yang responsif dan informatif | JavaScript, HTML, CSS |
+| [btn-bumi-kodya-asri-rt04](https://github.com/Cipoy404/btn-bumi-kodya-asri-rt04) | Proyek GitHub oleh Heldi Irwansah. | Node.js, JavaScript, HTML, CSS |
 | [website-dusun-labuhan-bua](https://github.com/Cipoy404/website-dusun-labuhan-bua) | Website informasi masyarakat dan promosi potensi lokal Dusun Labuhan Bua | JavaScript, HTML, CSS |
 | [PEMROGRAMAN-MOBILE-LANJUT](https://github.com/Cipoy404/PEMROGRAMAN-MOBILE-LANJUT) | Kumpulan praktikum dan proyek Pemrograman Mobile Lanjut menggunakan Flutter dan Dart | Flutter, Dart |
 | [portofolio-saya](https://github.com/Cipoy404/portofolio-saya) | Personal portfolio of Heldi Irwansah — Mobile & Full-Stack Developer | JavaScript, HTML, CSS |
